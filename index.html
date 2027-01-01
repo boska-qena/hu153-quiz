@@ -84,6 +84,15 @@ header{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.96);backdrop
 .ritem .qq{direction:ltr;text-align:left;font-size:.9rem;margin:0 0 4px}
 .ritem .aa{font-size:.88rem;margin:0;color:var(--green);font-weight:700}
 .ritem .kk{font-size:.82rem;color:var(--teal);margin:4px 0 0}
+.chapters{display:grid;gap:9px;margin:6px 0 14px}
+.chbtn{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 14px;font-family:inherit;font-size:.97rem;color:var(--ink);
+  text-align:right;cursor:pointer;width:100%}
+.chbtn:active{background:#faf9f5}
+.chbtn .chn{flex:0 0 auto;background:var(--teal-l);color:var(--teal);font-weight:700;border-radius:9px;padding:3px 9px;font-size:.8rem}
+.chbtn .cht{flex:1;font-weight:600;line-height:1.35}
+.chbtn .chnum{flex:0 0 auto;color:var(--muted);font-size:.82rem}
+.scope{text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 6px}
 footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -92,7 +101,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px;lin
 <div class="wrap">
   <header id="hdr" hidden>
     <div class="hrow">
-      <span class="brand">HU153</span>
+      <span class="brand" id="brand">HU153</span>
       <span class="count" id="count"></span>
       <span class="score" id="score">صح ٠</span>
     </div>
@@ -104,86 +113,96 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px;lin
 
 <script>
 const Q=[
-{q:"............ means changing the mathematical language shape without changing meaning",o:["Formal Logic","Deduction","Mathematical translation","Induction"],a:2,w:"الترجمة الرياضية = تغيير شكل اللغة الرياضية (معادلة، جدول، رسم، كلام) من غير تغيير المعنى.",k:"الشكل يتغير، المعنى ثابت"},
-{q:"All of the following Models consist of four stages EXCEPT",o:["Polya","Frank Lester","Lee","Carkuff"],a:1,w:"فرانك ليستر هو الوحيد اللي ٦ مراحل؛ بوليا ولي وكاركوف كلهم ٤ مراحل.",k:"ليستر = ٦"},
-{q:"............ means that we record what we observe as facts and phenomena",o:["Interpretation","Control","Description","Prediction"],a:2,w:"الوصف = تسجيل اللي بنلاحظه كحقائق وظواهر، وبيعتمد على الحواس أكتر من التفكير العالي.",k:"تسجيل الحقائق"},
-{q:"............ is the ability to produce a large number of ideas or solutions",o:["Originality","Fluency","Flexibility","Elaboration"],a:1,w:"الطلاقة = إنتاج عدد كبير من الأفكار أو الحلول في وقت محدود، من غير حكم على جودتها.",k:"عدد كبير"},
-{q:"............ refers to unique, clever, and uncommon ideas",o:["Fluency","Originality","Flexibility","Elaboration"],a:1,w:"الأصالة = أفكار جديدة وغير مألوفة (uncommon).",k:"جديد وغير مألوف"},
-{q:"............ means the ability to change the mental state according to the situation",o:["Fluency","Flexibility","Originality","Sensitivity"],a:1,w:"المرونة = تغيير الحالة الذهنية والتنقل بين أنواع التفكير حسب الموقف.",k:"تغيير الحالة الذهنية"},
-{q:"............ means producing specific results depending on a general principle",o:["Induction","Deduction","Analysis","Synthesis"],a:1,w:"الاستنتاج = من مبدأ عام لنتيجة خاصة (عام ← خاص)، والنتيجة مضمونة لو المقدمات صح.",k:"عام ← خاص"},
-{q:"............ is moving from known facts to a general rule or theory",o:["Deduction","Induction","Inference","Classification"],a:1,w:"الاستقراء = من حقائق وحالات خاصة لقاعدة عامة (خاص ← عام)، ونتيجته محتملة مش مؤكدة.",k:"خاص ← عام"},
-{q:"The sudden appearance of the solution (Aha! moment) is called",o:["Incubation","Preparation","Illumination","Verification"],a:2,w:"الإشراق = ظهور الحل فجأة، لحظة الآها.",k:"ظهور مفاجئ"},
-{q:"............ is the ability to recognize what is taken for granted in a statement",o:["Inference","Recognizing Assumptions","Evaluation of arguments","Deduction"],a:1,w:"الافتراض = اعتقاد ضمني مسلّم بيه من غير ما يتقال؛ ومهارة تمييزه اسمها Recognizing Assumptions.",k:"مسلّم بيه"},
-{q:"............ is moving from known facts to unknown ones or new conclusions",o:["Inference","Assumption","Description","Classification"],a:0,w:"الاستدلال = الوصول لنتيجة من بيانات معطاة (من المعروف للمجهول).",k:"من معروف لمجهول"},
-{q:"In problem solving, ............ refer to the situation we want to reach",o:["Facts","Objectives","Obstacles","Methods"],a:1,w:"الأهداف = الوضع اللي عايزين نوصل له. الحقائق هي الوضع الحالي، والعقبات هي الصعوبات.",k:"عايزين نوصله"},
-{q:"............ are the difficulties which prevent reaching the solution",o:["Facts","Objectives","Obstacles","Methods"],a:2,w:"العقبات = الصعوبات اللي بتمنع الوصول للحل.",k:"صعوبات"},
-{q:"Systemic thinking focuses on the:",o:["Smallest detail only","System as a whole","Emotions","Random decisions"],a:1,w:"التفكير المنظومي بيبص للنظام ككل ولترابط أجزائه، مش لكل جزء لوحده.",k:"النظام ككل"},
-{q:"............ means combining parts to create a new result",o:["Analysis","Synthesis","Classification","Observation"],a:1,w:"التركيب = من البسيط للمعقد، تجميع الأجزاء لعمل نتيجة جديدة.",k:"تجميع أجزاء"},
-{q:"............ is to expect what will happen in the future",o:["Description","Prediction","Interpretation","Control"],a:1,w:"التنبؤ = توقع اللي هيحصل في المستقبل من معلومات الماضي.",k:"المستقبل"},
-{q:"............ is dividing things into groups according to specific features",o:["Classification","Synthesis","Measuring","Experimenting"],a:0,w:"التصنيف = تقسيم الأشياء لمجموعات حسب صفات معينة.",k:"مجموعات"},
-{q:"A process in which we move from complex into simple",o:["Analysis","Synthesis","Measuring","Observation"],a:0,w:"التحليل = من المعقد للبسيط، ومن النتيجة للأسباب. والتركيب عكسه.",k:"معقد ← بسيط"},
-{q:"............ is a meeting of 12-15 persons to produce ideas",o:["Brain Storming","Algorithm","Induction","Analysis"],a:0,w:"العصف الذهني: مجموعة من ١٢–١٥ شخص لإنتاج أفكار، أسسه Osborn.",k:"١٢–١٥ شخص"},
-{q:"Polya's first step in problem solving is:",o:["Carrying out the plan","Understanding the problem","Looking back","Making conclusions"],a:1,w:"بوليا ٤ مراحل: فهم المسألة ← وضع خطة ← تنفيذ الخطة ← المراجعة. أول خطوة دايمًا الفهم.",k:"الفهم أولًا"},
-{q:"............ is the ability to ask questions to explain things",o:["Inquiry","Classification","Measuring","Prediction"],a:0,w:"الاستقصاء = سلوك لشرح الظواهر وحل المشاكل عن طريق طرح أسئلة وجمع بيانات.",k:"أسئلة"},
-{q:"............ means the ability to understand others' situations",o:["Communication","Sympathy","Teamwork","Curiosity"],a:1,w:"التعاطف = فهم موقف الآخرين (Empathizing).",k:"مكان الآخرين"},
-{q:"............ is the stage where the subconscious mind works on a problem",o:["Preparation","Incubation","Illumination","Verification"],a:1,w:"الكمون = المرحلة اللي العقل الباطن بيشتغل فيها على المشكلة قبل ما الحل يظهر.",k:"العقل الباطن"},
-{q:"Being Objective means being far from:",o:["Facts","Personal feelings","Logic","Experiments"],a:1,w:"الموضوعية = البعد عن المشاعر الشخصية والاعتماد على الحقائق والأدلة.",k:"بعيد عن المشاعر"},
-{q:"Mathematics is considered a/an ............ science",o:["Concrete","Abstract","Social","Historical"],a:1,w:"الرياضيات علم مجرد من صنع العقل البشري، لغته رموز ومعادلات.",k:"مجرد"},
-{q:"............ is the individual's ability to participate with others for goals",o:["Communication","Sympathy","Teamwork","Curiosity"],a:2,w:"العمل الجماعي = مشاركة الآخرين للوصول لأهداف مشتركة.",k:"مشاركة"},
-{q:"............ is the machine's ability to think and learn",o:["Human IQ","Artificial Intelligence (AI)","Biology","History"],a:1,w:"الذكاء الاصطناعي = قدرة الآلة على التفكير والتعلم.",k:"قدرة الآلة"},
-{q:"............ is noticing what others do not see (Gaps)",o:["Fluency","Sensitivity to problems","Originality","Elaboration"],a:1,w:"الحساسية للمشكلات = ملاحظة الفجوات اللي غيرك مش شايفها، ودي أول قدرة في الإبداع.",k:"فجوات"},
-{q:"Science is a/an ............ activity",o:["Physical","Mental","Athletic","Manual"],a:1,w:"التفكير العلمي نشاط عقلي (mental) بيحل المشاكل بالأدلة، مش نشاط بدني.",k:"عقلي"},
-{q:"Reasoning and Evaluation are skills of ............ thinking",o:["Traditional","Fictional","Critical","Random"],a:2,w:"الاستدلال والتقييم من مهارات التفكير الناقد، ومعاهم التحليل والتواصل والانفتاح وحل المشاكل.",k:"ناقد"},
-{q:"Scientific Thinking is a/an ............ process",o:["Organized","Random","Disorganized","Emotional"],a:0,w:"التفكير العلمي عملية منظمة (ومعاها خصائص: إنساني، موضوعي، متكامل، مرن، إبداعي).",k:"منظمة"},
-{q:"What is the unknown? is a question asked in ............ stage",o:["Making plan","Looking back","Understanding the problem","Carrying out"],a:2,w:"سؤال «المجهول إيه؟» بيتسأل في أول خطوة = فهم المسألة.",k:"فهم المسألة"},
-{q:"Frank Lester model consists of ............ stages",o:["Four","Five","Six","Seven"],a:2,w:"ليستر ٦ مراحل: وعي بالمشكلة، فهمها، تحليل الهدف، تطوير الخطة، التنفيذ، تقييم الإجراءات والحل.",k:"٦ مراحل"},
-{q:"Is your answer logic? is a question in which Lee model stage?",o:["Making plan","Looking back","Carrying out","Understanding"],a:1,w:"مراجعة الحل للتأكد إنه منطقي = المرحلة الأخيرة Looking back.",k:"مراجعة"},
-{q:"............ means the ability to express ideas clearly and accurately",o:["Sympathy","Communication","Teamwork","Originality"],a:1,w:"التواصل = التعبير عن الأفكار بوضوح ودقة (ووسيلة لإعلام وإقناع وشرح).",k:"تعبير واضح"},
-{q:"The stage of Aha! moment where the solution appears is:",o:["Incubation","Illumination","Preparation","Verification"],a:1,w:"ظهور الحل فجأة = الإشراق (Illumination).",k:"إشراق"},
-{q:"In ............ model, the first stage is Developing the problem",o:["Polya","Lee","Carkuff","Lester"],a:2,w:"كاركوف أول مرحلة عنده «تطوير المشكلة»، وبعدها تحليلها، ودراسة أسباب الحل، واختيار الحل وتنفيذه.",k:"تطوير المشكلة"},
-{q:"Did you solve a similar problem before? is asked during:",o:["Understanding","Making plan","Looking back","Verification"],a:1,w:"وضع الخطة فيه بتدور على مسألة قديمة شبهها وتختار الاستراتيجية.",k:"وضع الخطة"},
-{q:"Which of the following is NOT a component of creative thinking?",o:["Fluency","Flexibility","Originality","Randomness"],a:3,w:"قدرات الإبداع الأربعة: طلاقة، مرونة، أصالة، تفصيل. مفيش عشوائية.",k:"٤ قدرات"},
-{q:"............ means explaining data and judging conclusions",o:["Inference","Interpretation","Assumption","Deduction"],a:1,w:"التفسير = معرفة أسباب الظواهر وشرح البيانات والحكم على النتائج (تحليل + تركيب + تقييم).",k:"شرح البيانات"},
-{q:"A person with ............ imagines himself in others' place",o:["Curiosity","Sympathy","Teamwork","Originality"],a:1,w:"التعاطف = إنك تحط نفسك مكان الآخرين.",k:"مكان الآخرين"},
-{q:"............ is a suggested solution for a specific problem",o:["Theory","Hypothesis","Fact","Goal"],a:1,w:"الفرض العلمي = حل مقترح لمشكلة، وبيتأكد بالملاحظة والتجربة.",k:"حل مقترح"},
-{q:"Asking many questions to understand unclear things is:",o:["Sympathy","Curiosity","Teamwork","Observation"],a:1,w:"الفضول = كثرة الأسئلة لفهم اللي مش واضح.",k:"فضول"},
-{q:"Testing a certain phenomena accurately is called:",o:["Observation","Experimenting","Classification","Prediction"],a:1,w:"التجريب = اختبار ظاهرة أو فرض بدقة؛ أما الملاحظة فهي استخدام الحواس وتسجيل دقيق.",k:"اختبار"},
-{q:"In problem solving, the information is usually:",o:["Complete","Missing / Incomplete","Perfect","Clear"],a:1,w:"المشكلة أصلًا فجوة بين الوضع المعروف والوضع المطلوب، فالمعلومات بتكون ناقصة.",k:"فجوة"},
-{q:"............ involves judging the value and importance of information",o:["Description","Evaluation","Prediction","Synthesis"],a:1,w:"التقييم = الحكم على قيمة المعلومة وأهميتها.",k:"قيمة المعلومة"},
-{q:"The Sixth stage in Frank Lester model is:",o:["Making plan","Understanding","Solution evaluation","Carrying out"],a:2,w:"آخر مرحلة عند ليستر (السادسة) = تقييم الإجراءات والحل.",k:"تقييم الحل"},
-{q:"Technology means:",o:["Applying scientific knowledge practically","Exploring the natural world","Recording observations","Grouping things by features"],a:0,w:"التكنولوجيا = تطبيق المعرفة العلمية بشكل عملي في البيئة اللي من صنع الإنسان.",k:"تطبيق عملي"},
-{q:"............ is symbolic processing that proves statements logically using recognized evidence",o:["Mathematical translation","Mathematical proof","Induction","Generalization"],a:1,w:"البرهان الرياضي = معالجة رمزية بتثبت صحة الجمل منطقيًا بأدلة معترف بيها ونظريات.",k:"إثبات منطقي"},
-{q:"............ means analyzing the problem into its elements and making plans",o:["Reflection","Deduction","Mathematical translation","Synthesis"],a:0,w:"التأمل = تحليل المشكلة لعناصرها ووضع تعريفاتها وفرضياتها وخططها.",k:"تحليل + خطة"},
-{q:"............ means formulating a sentence that relates two concepts or results",o:["Generalization","Induction","Inference","Reflection"],a:0,w:"التعميم = صياغة جملة بتربط بين مفهومين أو بتصيغ النتائج (مش مجرد رقم زي الاستقراء).",k:"صياغة النتائج"},
-{q:"A mind map is:",o:["A table of numbers","A graphical layout of ideas around a core subject","A list of sequential steps","A type of mathematical proof"],a:1,w:"الخريطة الذهنية = تنظيم بصري للأفكار حوالين موضوع أساسي بفروع زي الشجرة.",k:"فروع حوالين موضوع"},
-{q:"Breaking a problem into independent dimensions or variables is called:",o:["Morphological analysis","Brainstorming","Mind mapping","Attribute listing"],a:0,w:"التحليل المورفولوجي = تقسيم المشكلة لأبعاد ومتغيرات مستقلة ودراسة علاقاتها.",k:"أبعاد ومتغيرات"},
-{q:"In Six Thinking Hats, the black hat represents:",o:["Feelings","Benefits","Drawbacks","Facts"],a:2,w:"الأسود = العيوب والمخاطر، الأحمر المشاعر، الأصفر الفوايد، الأبيض الحقائق، الأخضر الإبداع، الأزرق إدارة العملية.",k:"أسود = عيوب"},
-{q:"Creative problem solving consists of:",o:["Understand the problem, generate ideas, plan for action","Observe, measure, classify","Read, plan, check","Define, test, publish"],a:0,w:"حل المشكلات الإبداعي 3 عمليات: فهم المشكلة ← توليد أفكار ← خطة للتنفيذ.",k:"3 عمليات"},
-{q:"Using the similarity between two different situations to solve a problem is:",o:["Analogical thinking","Reverse thinking","Morphological analysis","Blue skies thinking"],a:0,w:"التفكير التناظري = الاستفادة من التشابه بين موقفين مختلفين.",k:"تشابه بين موقفين"},
-{q:"............ is an erroneous pattern of reasoning",o:["Assumption","Fallacy","Heuristics","Argument"],a:1,w:"المغالطة = نمط استدلال غلط، غير صحيح أو ناقص.",k:"استدلال غلط"},
-{q:"............ is how we receive and interpret our experiences",o:["Perception","Assumption","Emotion","Foresight"],a:0,w:"الإدراك = طريقة استقبالنا وتفسيرنا للخبرات، وبيشتغل زي فلتر.",k:"فلتر"},
-{q:"Mental shortcuts the brain uses are called:",o:["Fallacies","Heuristics","Assumptions","Metaphors"],a:1,w:"الاختصارات الذهنية = Heuristics، وبتسبب تحيزات معرفية.",k:"اختصارات"},
-{q:"............ means predicting the future impact of a decision",o:["Foresight","Perception","Heuristics","Dialectical thinking"],a:0,w:"البصيرة = توقع أثر القرار في المستقبل.",k:"أثر القرار"},
-{q:"Which of the following is NOT an element of systemic thinking?",o:["Interconnectedness","Emergence","Feedback loops","Randomness"],a:3,w:"عناصر التفكير المنظومي: الترابط، التركيب، الانبثاق، حلقات التغذية الراجعة، السببية، رسم الخرائط. مفيش عشوائية.",k:"6 عناصر"},
-{q:"The first step of scientific inquiry is:",o:["Collect data","Present the problem as a question or hypothesis","Test the data","Generalization"],a:1,w:"الاستقصاء العلمي: عرض المشكلة كسؤال أو فرض ← جمع البيانات ← اختبارها ← تنظيمها في جداول ← أدلة ونتائج ← تعميم.",k:"سؤال أو فرض"},
-{q:"The first step of the problem solving steps is:",o:["Defining the problem","Feeling the problem","Collecting information","Reaching the solution"],a:1,w:"خطوات حل المشكلة: الإحساس بالمشكلة ← تعريفها ← جمع المعلومات ← فرض الفروض واختبارها ← الحل ← التعميم ← استخدام النتائج.",k:"الإحساس بالمشكلة"},
-{q:"Polya's book on problem solving is titled:",o:["How to Solve It?","How to Think","The Art of Problems","Scientific Methods"],a:0,w:"بوليا صاحب كتاب How to Solve It? ومراحله الأربعة: فهم ← خطة ← تنفيذ ← مراجعة.",k:"How to Solve It?"}
+{q:"............ means changing the mathematical language shape without changing meaning",o:["Formal Logic","Deduction","Mathematical translation","Induction"],a:2,c:2,w:"الترجمة الرياضية = تغيير شكل اللغة الرياضية (معادلة، جدول، رسم، كلام) من غير تغيير المعنى.",k:"الشكل يتغير، المعنى ثابت"},
+{q:"All of the following Models consist of four stages EXCEPT",o:["Polya","Frank Lester","Lee","Carkuff"],a:1,c:9,w:"فرانك ليستر هو الوحيد اللي ٦ مراحل؛ بوليا ولي وكاركوف كلهم ٤ مراحل.",k:"ليستر = ٦"},
+{q:"............ means that we record what we observe as facts and phenomena",o:["Interpretation","Control","Description","Prediction"],a:2,c:1,w:"الوصف = تسجيل اللي بنلاحظه كحقائق وظواهر، وبيعتمد على الحواس أكتر من التفكير العالي.",k:"تسجيل الحقائق"},
+{q:"............ is the ability to produce a large number of ideas or solutions",o:["Originality","Fluency","Flexibility","Elaboration"],a:1,c:3,w:"الطلاقة = إنتاج عدد كبير من الأفكار أو الحلول في وقت محدود، من غير حكم على جودتها.",k:"عدد كبير"},
+{q:"............ refers to unique, clever, and uncommon ideas",o:["Fluency","Originality","Flexibility","Elaboration"],a:1,c:3,w:"الأصالة = أفكار جديدة وغير مألوفة (uncommon).",k:"جديد وغير مألوف"},
+{q:"............ means the ability to change the mental state according to the situation",o:["Fluency","Flexibility","Originality","Sensitivity"],a:1,c:3,w:"المرونة = تغيير الحالة الذهنية والتنقل بين أنواع التفكير حسب الموقف.",k:"تغيير الحالة الذهنية"},
+{q:"............ means producing specific results depending on a general principle",o:["Induction","Deduction","Analysis","Synthesis"],a:1,c:2,w:"الاستنتاج = من مبدأ عام لنتيجة خاصة (عام ← خاص)، والنتيجة مضمونة لو المقدمات صح.",k:"عام ← خاص"},
+{q:"............ is moving from known facts to a general rule or theory",o:["Deduction","Induction","Inference","Classification"],a:1,c:2,w:"الاستقراء = من حقائق وحالات خاصة لقاعدة عامة (خاص ← عام)، ونتيجته محتملة مش مؤكدة.",k:"خاص ← عام"},
+{q:"The sudden appearance of the solution (Aha! moment) is called",o:["Incubation","Preparation","Illumination","Verification"],a:2,c:3,w:"الإشراق = ظهور الحل فجأة، لحظة الآها.",k:"ظهور مفاجئ"},
+{q:"............ is the ability to recognize what is taken for granted in a statement",o:["Inference","Recognizing Assumptions","Evaluation of arguments","Deduction"],a:1,c:4,w:"الافتراض = اعتقاد ضمني مسلّم بيه من غير ما يتقال؛ ومهارة تمييزه اسمها Recognizing Assumptions.",k:"مسلّم بيه"},
+{q:"............ is moving from known facts to unknown ones or new conclusions",o:["Inference","Assumption","Description","Classification"],a:0,c:1,w:"الاستدلال = الوصول لنتيجة من بيانات معطاة (من المعروف للمجهول).",k:"من معروف لمجهول"},
+{q:"In problem solving, ............ refer to the situation we want to reach",o:["Facts","Objectives","Obstacles","Methods"],a:1,c:6,w:"الأهداف = الوضع اللي عايزين نوصل له. الحقائق هي الوضع الحالي، والعقبات هي الصعوبات.",k:"عايزين نوصله"},
+{q:"............ are the difficulties which prevent reaching the solution",o:["Facts","Objectives","Obstacles","Methods"],a:2,c:6,w:"العقبات = الصعوبات اللي بتمنع الوصول للحل.",k:"صعوبات"},
+{q:"Systemic thinking focuses on the:",o:["Smallest detail only","System as a whole","Emotions","Random decisions"],a:1,c:5,w:"التفكير المنظومي بيبص للنظام ككل ولترابط أجزائه، مش لكل جزء لوحده.",k:"النظام ككل"},
+{q:"............ means combining parts to create a new result",o:["Analysis","Synthesis","Classification","Observation"],a:1,c:1,w:"التركيب = من البسيط للمعقد، تجميع الأجزاء لعمل نتيجة جديدة.",k:"تجميع أجزاء"},
+{q:"............ is to expect what will happen in the future",o:["Description","Prediction","Interpretation","Control"],a:1,c:1,w:"التنبؤ = توقع اللي هيحصل في المستقبل من معلومات الماضي.",k:"المستقبل"},
+{q:"............ is dividing things into groups according to specific features",o:["Classification","Synthesis","Measuring","Experimenting"],a:0,c:1,w:"التصنيف = تقسيم الأشياء لمجموعات حسب صفات معينة.",k:"مجموعات"},
+{q:"A process in which we move from complex into simple",o:["Analysis","Synthesis","Measuring","Observation"],a:0,c:1,w:"التحليل = من المعقد للبسيط، ومن النتيجة للأسباب. والتركيب عكسه.",k:"معقد ← بسيط"},
+{q:"............ is a meeting of 12-15 persons to produce ideas",o:["Brain Storming","Algorithm","Induction","Analysis"],a:0,c:3,w:"العصف الذهني: مجموعة من ١٢–١٥ شخص لإنتاج أفكار، أسسه Osborn.",k:"١٢–١٥ شخص"},
+{q:"Polya's first step in problem solving is:",o:["Carrying out the plan","Understanding the problem","Looking back","Making conclusions"],a:1,c:9,w:"بوليا ٤ مراحل: فهم المسألة ← وضع خطة ← تنفيذ الخطة ← المراجعة. أول خطوة دايمًا الفهم.",k:"الفهم أولًا"},
+{q:"............ is the ability to ask questions to explain things",o:["Inquiry","Classification","Measuring","Prediction"],a:0,c:6,w:"الاستقصاء = سلوك لشرح الظواهر وحل المشاكل عن طريق طرح أسئلة وجمع بيانات.",k:"أسئلة"},
+{q:"............ means the ability to understand others' situations",o:["Communication","Sympathy","Teamwork","Curiosity"],a:1,c:4,w:"التعاطف = فهم موقف الآخرين (Empathizing).",k:"مكان الآخرين"},
+{q:"............ is the stage where the subconscious mind works on a problem",o:["Preparation","Incubation","Illumination","Verification"],a:1,c:3,w:"الكمون = المرحلة اللي العقل الباطن بيشتغل فيها على المشكلة قبل ما الحل يظهر.",k:"العقل الباطن"},
+{q:"Being Objective means being far from:",o:["Facts","Personal feelings","Logic","Experiments"],a:1,c:1,w:"الموضوعية = البعد عن المشاعر الشخصية والاعتماد على الحقائق والأدلة.",k:"بعيد عن المشاعر"},
+{q:"Mathematics is considered a/an ............ science",o:["Concrete","Abstract","Social","Historical"],a:1,c:2,w:"الرياضيات علم مجرد من صنع العقل البشري، لغته رموز ومعادلات.",k:"مجرد"},
+{q:"............ is the individual's ability to participate with others for goals",o:["Communication","Sympathy","Teamwork","Curiosity"],a:2,c:4,w:"العمل الجماعي = مشاركة الآخرين للوصول لأهداف مشتركة.",k:"مشاركة"},
+{q:"............ is the machine's ability to think and learn",o:["Human IQ","Artificial Intelligence (AI)","Biology","History"],a:1,c:1,w:"الذكاء الاصطناعي = قدرة الآلة على التفكير والتعلم.",k:"قدرة الآلة"},
+{q:"............ is noticing what others do not see (Gaps)",o:["Fluency","Sensitivity to problems","Originality","Elaboration"],a:1,c:3,w:"الحساسية للمشكلات = ملاحظة الفجوات اللي غيرك مش شايفها، ودي أول قدرة في الإبداع.",k:"فجوات"},
+{q:"Science is a/an ............ activity",o:["Physical","Mental","Athletic","Manual"],a:1,c:1,w:"التفكير العلمي نشاط عقلي (mental) بيحل المشاكل بالأدلة، مش نشاط بدني.",k:"عقلي"},
+{q:"Reasoning and Evaluation are skills of ............ thinking",o:["Traditional","Fictional","Critical","Random"],a:2,c:4,w:"الاستدلال والتقييم من مهارات التفكير الناقد، ومعاهم التحليل والتواصل والانفتاح وحل المشاكل.",k:"ناقد"},
+{q:"Scientific Thinking is a/an ............ process",o:["Organized","Random","Disorganized","Emotional"],a:0,c:1,w:"التفكير العلمي عملية منظمة (ومعاها خصائص: إنساني، موضوعي، متكامل، مرن، إبداعي).",k:"منظمة"},
+{q:"What is the unknown? is a question asked in ............ stage",o:["Making plan","Looking back","Understanding the problem","Carrying out"],a:2,c:9,w:"سؤال «المجهول إيه؟» بيتسأل في أول خطوة = فهم المسألة.",k:"فهم المسألة"},
+{q:"Frank Lester model consists of ............ stages",o:["Four","Five","Six","Seven"],a:2,c:9,w:"ليستر ٦ مراحل: وعي بالمشكلة، فهمها، تحليل الهدف، تطوير الخطة، التنفيذ، تقييم الإجراءات والحل.",k:"٦ مراحل"},
+{q:"Is your answer logic? is a question in which Lee model stage?",o:["Making plan","Looking back","Carrying out","Understanding"],a:1,c:9,w:"مراجعة الحل للتأكد إنه منطقي = المرحلة الأخيرة Looking back.",k:"مراجعة"},
+{q:"............ means the ability to express ideas clearly and accurately",o:["Sympathy","Communication","Teamwork","Originality"],a:1,c:4,w:"التواصل = التعبير عن الأفكار بوضوح ودقة (ووسيلة لإعلام وإقناع وشرح).",k:"تعبير واضح"},
+{q:"The stage of Aha! moment where the solution appears is:",o:["Incubation","Illumination","Preparation","Verification"],a:1,c:3,w:"ظهور الحل فجأة = الإشراق (Illumination).",k:"إشراق"},
+{q:"In ............ model, the first stage is Developing the problem",o:["Polya","Lee","Carkuff","Lester"],a:2,c:9,w:"كاركوف أول مرحلة عنده «تطوير المشكلة»، وبعدها تحليلها، ودراسة أسباب الحل، واختيار الحل وتنفيذه.",k:"تطوير المشكلة"},
+{q:"Did you solve a similar problem before? is asked during:",o:["Understanding","Making plan","Looking back","Verification"],a:1,c:9,w:"وضع الخطة فيه بتدور على مسألة قديمة شبهها وتختار الاستراتيجية.",k:"وضع الخطة"},
+{q:"Which of the following is NOT a component of creative thinking?",o:["Fluency","Flexibility","Originality","Randomness"],a:3,c:3,w:"قدرات الإبداع الأربعة: طلاقة، مرونة، أصالة، تفصيل. مفيش عشوائية.",k:"٤ قدرات"},
+{q:"............ means explaining data and judging conclusions",o:["Inference","Interpretation","Assumption","Deduction"],a:1,c:1,w:"التفسير = معرفة أسباب الظواهر وشرح البيانات والحكم على النتائج (تحليل + تركيب + تقييم).",k:"شرح البيانات"},
+{q:"A person with ............ imagines himself in others' place",o:["Curiosity","Sympathy","Teamwork","Originality"],a:1,c:4,w:"التعاطف = إنك تحط نفسك مكان الآخرين.",k:"مكان الآخرين"},
+{q:"............ is a suggested solution for a specific problem",o:["Theory","Hypothesis","Fact","Goal"],a:1,c:1,w:"الفرض العلمي = حل مقترح لمشكلة، وبيتأكد بالملاحظة والتجربة.",k:"حل مقترح"},
+{q:"Asking many questions to understand unclear things is:",o:["Sympathy","Curiosity","Teamwork","Observation"],a:1,c:4,w:"الفضول = كثرة الأسئلة لفهم اللي مش واضح.",k:"فضول"},
+{q:"Testing a certain phenomena accurately is called:",o:["Observation","Experimenting","Classification","Prediction"],a:1,c:1,w:"التجريب = اختبار ظاهرة أو فرض بدقة؛ أما الملاحظة فهي استخدام الحواس وتسجيل دقيق.",k:"اختبار"},
+{q:"In problem solving, the information is usually:",o:["Complete","Missing / Incomplete","Perfect","Clear"],a:1,c:6,w:"المشكلة أصلًا فجوة بين الوضع المعروف والوضع المطلوب، فالمعلومات بتكون ناقصة.",k:"فجوة"},
+{q:"............ involves judging the value and importance of information",o:["Description","Evaluation","Prediction","Synthesis"],a:1,c:4,w:"التقييم = الحكم على قيمة المعلومة وأهميتها.",k:"قيمة المعلومة"},
+{q:"The Sixth stage in Frank Lester model is:",o:["Making plan","Understanding","Solution evaluation","Carrying out"],a:2,c:9,w:"آخر مرحلة عند ليستر (السادسة) = تقييم الإجراءات والحل.",k:"تقييم الحل"},
+{q:"Technology means:",o:["Applying scientific knowledge practically","Exploring the natural world","Recording observations","Grouping things by features"],a:0,c:1,w:"التكنولوجيا = تطبيق المعرفة العلمية بشكل عملي في البيئة اللي من صنع الإنسان.",k:"تطبيق عملي"},
+{q:"............ is symbolic processing that proves statements logically using recognized evidence",o:["Mathematical translation","Mathematical proof","Induction","Generalization"],a:1,c:2,w:"البرهان الرياضي = معالجة رمزية بتثبت صحة الجمل منطقيًا بأدلة معترف بيها ونظريات.",k:"إثبات منطقي"},
+{q:"............ means analyzing the problem into its elements and making plans",o:["Reflection","Deduction","Mathematical translation","Synthesis"],a:0,c:2,w:"التأمل = تحليل المشكلة لعناصرها ووضع تعريفاتها وفرضياتها وخططها.",k:"تحليل + خطة"},
+{q:"............ means formulating a sentence that relates two concepts or results",o:["Generalization","Induction","Inference","Reflection"],a:0,c:2,w:"التعميم = صياغة جملة بتربط بين مفهومين أو بتصيغ النتائج (مش مجرد رقم زي الاستقراء).",k:"صياغة النتائج"},
+{q:"A mind map is:",o:["A table of numbers","A graphical layout of ideas around a core subject","A list of sequential steps","A type of mathematical proof"],a:1,c:3,w:"الخريطة الذهنية = تنظيم بصري للأفكار حوالين موضوع أساسي بفروع زي الشجرة.",k:"فروع حوالين موضوع"},
+{q:"Breaking a problem into independent dimensions or variables is called:",o:["Morphological analysis","Brainstorming","Mind mapping","Attribute listing"],a:0,c:3,w:"التحليل المورفولوجي = تقسيم المشكلة لأبعاد ومتغيرات مستقلة ودراسة علاقاتها.",k:"أبعاد ومتغيرات"},
+{q:"In Six Thinking Hats, the black hat represents:",o:["Feelings","Benefits","Drawbacks","Facts"],a:2,c:3,w:"الأسود = العيوب والمخاطر، الأحمر المشاعر، الأصفر الفوايد، الأبيض الحقائق، الأخضر الإبداع، الأزرق إدارة العملية.",k:"أسود = عيوب"},
+{q:"Creative problem solving consists of:",o:["Understand the problem, generate ideas, plan for action","Observe, measure, classify","Read, plan, check","Define, test, publish"],a:0,c:3,w:"حل المشكلات الإبداعي 3 عمليات: فهم المشكلة ← توليد أفكار ← خطة للتنفيذ.",k:"3 عمليات"},
+{q:"Using the similarity between two different situations to solve a problem is:",o:["Analogical thinking","Reverse thinking","Morphological analysis","Blue skies thinking"],a:0,c:3,w:"التفكير التناظري = الاستفادة من التشابه بين موقفين مختلفين.",k:"تشابه بين موقفين"},
+{q:"............ is an erroneous pattern of reasoning",o:["Assumption","Fallacy","Heuristics","Argument"],a:1,c:4,w:"المغالطة = نمط استدلال غلط، غير صحيح أو ناقص.",k:"استدلال غلط"},
+{q:"............ is how we receive and interpret our experiences",o:["Perception","Assumption","Emotion","Foresight"],a:0,c:4,w:"الإدراك = طريقة استقبالنا وتفسيرنا للخبرات، وبيشتغل زي فلتر.",k:"فلتر"},
+{q:"Mental shortcuts the brain uses are called:",o:["Fallacies","Heuristics","Assumptions","Metaphors"],a:1,c:4,w:"الاختصارات الذهنية = Heuristics، وبتسبب تحيزات معرفية.",k:"اختصارات"},
+{q:"............ means predicting the future impact of a decision",o:["Foresight","Perception","Heuristics","Dialectical thinking"],a:0,c:4,w:"البصيرة = توقع أثر القرار في المستقبل.",k:"أثر القرار"},
+{q:"Which of the following is NOT an element of systemic thinking?",o:["Interconnectedness","Emergence","Feedback loops","Randomness"],a:3,c:5,w:"عناصر التفكير المنظومي: الترابط، التركيب، الانبثاق، حلقات التغذية الراجعة، السببية، رسم الخرائط. مفيش عشوائية.",k:"6 عناصر"},
+{q:"The first step of scientific inquiry is:",o:["Collect data","Present the problem as a question or hypothesis","Test the data","Generalization"],a:1,c:6,w:"الاستقصاء العلمي: عرض المشكلة كسؤال أو فرض ← جمع البيانات ← اختبارها ← تنظيمها في جداول ← أدلة ونتائج ← تعميم.",k:"سؤال أو فرض"},
+{q:"The first step of the problem solving steps is:",o:["Defining the problem","Feeling the problem","Collecting information","Reaching the solution"],a:1,c:6,w:"خطوات حل المشكلة: الإحساس بالمشكلة ← تعريفها ← جمع المعلومات ← فرض الفروض واختبارها ← الحل ← التعميم ← استخدام النتائج.",k:"الإحساس بالمشكلة"},
+{q:"Polya's book on problem solving is titled:",o:["How to Solve It?","How to Think","The Art of Problems","Scientific Methods"],a:0,c:9,w:"بوليا صاحب كتاب How to Solve It? ومراحله الأربعة: فهم ← خطة ← تنفيذ ← مراجعة.",k:"How to Solve It?"}
 ];
 
-const ar=n=>String(n);
 const L=["A","B","C","D"];
+const CHAPTERS=[
+ {n:1,t:"مقدمة في التفكير العلمي"},
+ {n:2,t:"التفكير الرياضي"},
+ {n:3,t:"التفكير الإبداعي"},
+ {n:4,t:"التفكير الناقد"},
+ {n:5,t:"التفكير المنظومي"},
+ {n:6,t:"حل المشكلات والاستقصاء"},
+ {n:9,t:"نماذج حل المشكلات"}
+];
+const ar=n=>String(n);
 const app=document.getElementById("app"),hdr=document.getElementById("hdr");
-const elCount=document.getElementById("count"),elScore=document.getElementById("score"),elBar=document.getElementById("bar");
+const elCount=document.getElementById("count"),elScore=document.getElementById("score"),
+      elBar=document.getElementById("bar"),elBrand=document.getElementById("brand");
 
-let order=[],idx=0,score=0,wrong=[],locked=false,pool=null;
+let order=[],idx=0,score=0,wrong=[],locked=false,label="";
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
-function start(p){
-  pool=p||null;
-  order=shuffle(p||Q.map((_,i)=>i));
+function start(indices,lab){
+  order=shuffle(indices||Q.map((_,i)=>i));
+  label=lab||"كل المقرر";
   idx=0;score=0;wrong=[];locked=false;
-  hdr.hidden=false;
+  hdr.hidden=false;elBrand.textContent=label;
   render();
 }
 
@@ -252,14 +271,16 @@ function end(){
   let msg,sub;
   if(pct>=90){msg="ممتاز، جاهز للامتحان";sub="راجع كلمة السر في الأسئلة الغلط بس وخلاص.";}
   else if(pct>=75){msg="كويس جدًا";sub="الغلط قليل، ذاكره مرة كمان وتبقى تمام.";}
-  else if(pct>=50){msg="محتاج مراجعة";sub="الأسئلة الغلط تحت — ذاكرهم وبعدين أعدهم لوحدهم.";}
-  else {msg="لسه بدري";sub="ارجع لملخص التعريفات، وبعدين أعد الأسئلة كلها.";}
-  hdr.hidden=false;
+  else if(pct>=50){msg="محتاج مراجعة";sub="الأسئلة الغلط تحت، ذاكرهم وبعدين أعدهم لوحدهم.";}
+  else {msg="لسه بدري";sub="ارجع لملخص التعريفات، وبعدين أعد الشابتر ده.";}
+  hdr.hidden=false;elBrand.textContent=label;
   elCount.textContent="خلصت";elScore.textContent="صح "+ar(ok);elBar.style.width="100%";
   app.innerHTML="";
   const s=document.createElement("section");s.className="card";
-  s.innerHTML='<div class="ring" style="--p:'+pct+'%"><div><div class="n" dir="ltr">'+ok+' / '+total+'</div><div class="d" dir="ltr">'+pct+'%</div></div></div>'+
+  s.innerHTML='<p class="scope"></p>'+
+    '<div class="ring" style="--p:'+pct+'%"><div><div class="n" dir="ltr">'+ok+' / '+total+'</div><div class="d" dir="ltr">'+pct+'%</div></div></div>'+
     '<p class="msg"></p><p class="sub"></p>';
+  s.querySelector(".scope").textContent=label;
   s.querySelector(".msg").textContent=msg;
   s.querySelector(".sub").textContent=sub;
   app.appendChild(s);
@@ -279,24 +300,53 @@ function end(){
 
     const again=document.createElement("button");
     again.className="btn";again.type="button";again.textContent="أعد الغلط بس ("+ar(wrong.length)+")";
-    again.addEventListener("click",()=>start(wrong.slice()));
+    again.addEventListener("click",()=>start(wrong.slice(),label+" — الغلط"));
     app.appendChild(again);
   }
 
-  const all=document.createElement("button");
-  all.className="btn ghost";all.type="button";all.textContent="الأسئلة كلها من الأول";
-  all.addEventListener("click",()=>start(null));
+  const same=document.createElement("button");
+  same.className="btn ghost";same.type="button";
+  same.textContent=label==="كل المقرر"?"امتحن كل المقرر تاني":"امتحن "+label+" تاني";
+  same.addEventListener("click",()=>{
+    const keep=order.slice();
+    start(keep,label);
+  });
+  app.appendChild(same);
+
+  const back=document.createElement("button");
+  back.className="btn soft";back.type="button";back.textContent="رجوع للشباتر";
+  back.addEventListener("click",home);
+  app.appendChild(back);
+}
+
+function home(){
+  hdr.hidden=true;
+  app.innerHTML="";
+  const hero=document.createElement("section");hero.className="hero";
+  hero.innerHTML='<h1>التفكير العلمي HU153</h1><p>اختار الشابتر اللي عايز تمتحن فيه</p>';
+  app.appendChild(hero);
+  const wrap=document.createElement("div");wrap.className="chapters";
+  CHAPTERS.forEach(ch=>{
+    const n=Q.filter(q=>q.c===ch.n).length;
+    if(!n)return;
+    const b=document.createElement("button");b.className="chbtn";b.type="button";
+    b.innerHTML='<span class="chn">شابتر '+ch.n+'</span><span class="cht"></span><span class="chnum">'+n+' سؤال</span>';
+    b.querySelector(".cht").textContent=ch.t;
+    b.addEventListener("click",()=>{
+      const idxs=Q.map((q,i)=>q.c===ch.n?i:-1).filter(i=>i>=0);
+      start(idxs,"شابتر "+ch.n);
+    });
+    wrap.appendChild(b);
+  });
+  app.appendChild(wrap);
+  const all=document.createElement("button");all.className="btn";all.type="button";
+  all.textContent="امتحان كل المقرر ("+Q.length+" سؤال)";
+  all.addEventListener("click",()=>start(null,"كل المقرر"));
   app.appendChild(all);
 }
 
-/* start screen */
-(function home(){
-  hdr.hidden=true;
-  app.innerHTML='<section class="hero"><h1>التفكير العلمي HU153</h1>'+
-    '<p>'+Q.length+' سؤال اختيار من متعدد<br>لو غلطت، تشوف الإجابة الصح وسببها وكلمة السر</p></section>'+
-    '<button class="btn" id="go" type="button">ابدأ الأسئلة</button>';
-  document.getElementById("go").addEventListener("click",()=>start(null));
-})();
+home();
+
 </script>
 </body>
 </html>
