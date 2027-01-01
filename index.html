@@ -99,7 +99,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px;lin
     <div class="bar"><i id="bar"></i></div>
   </header>
   <main id="app"></main>
-  <footer>التفكير العلمي — HU153 · جامعة قنا<br>الأسئلة من ملف أهم ٥٠ سؤال، والتفسيرات من ملخص التعريفات (شابتر ١–٦ + ٩)</footer>
+  <footer>التفكير العلمي — HU153 · جامعة قنا<br>الأسئلة متفلترة على تحديدات المقرر، والتفسيرات من ملخص التعريفات</footer>
 </div>
 
 <script>
@@ -114,7 +114,6 @@ const Q=[
 {q:"............ is moving from known facts to a general rule or theory",o:["Deduction","Induction","Inference","Classification"],a:1,w:"الاستقراء = من حقائق وحالات خاصة لقاعدة عامة (خاص ← عام)، ونتيجته محتملة مش مؤكدة.",k:"خاص ← عام"},
 {q:"The sudden appearance of the solution (Aha! moment) is called",o:["Incubation","Preparation","Illumination","Verification"],a:2,w:"الإشراق = ظهور الحل فجأة، لحظة الآها.",k:"ظهور مفاجئ"},
 {q:"............ is the ability to recognize what is taken for granted in a statement",o:["Inference","Recognizing Assumptions","Evaluation of arguments","Deduction"],a:1,w:"الافتراض = اعتقاد ضمني مسلّم بيه من غير ما يتقال؛ ومهارة تمييزه اسمها Recognizing Assumptions.",k:"مسلّم بيه"},
-{q:"............ means distinguishing between strong and weak arguments",o:["Inference","Interpretation","Evaluation of arguments","Deduction"],a:2,w:"تقييم الحجج = تمييز الحجة القوية من الضعيفة.",k:"قوي / ضعيف"},
 {q:"............ is moving from known facts to unknown ones or new conclusions",o:["Inference","Assumption","Description","Classification"],a:0,w:"الاستدلال = الوصول لنتيجة من بيانات معطاة (من المعروف للمجهول).",k:"من معروف لمجهول"},
 {q:"In problem solving, ............ refer to the situation we want to reach",o:["Facts","Objectives","Obstacles","Methods"],a:1,w:"الأهداف = الوضع اللي عايزين نوصل له. الحقائق هي الوضع الحالي، والعقبات هي الصعوبات.",k:"عايزين نوصله"},
 {q:"............ are the difficulties which prevent reaching the solution",o:["Facts","Objectives","Obstacles","Methods"],a:2,w:"العقبات = الصعوبات اللي بتمنع الوصول للحل.",k:"صعوبات"},
@@ -123,7 +122,6 @@ const Q=[
 {q:"............ is to expect what will happen in the future",o:["Description","Prediction","Interpretation","Control"],a:1,w:"التنبؤ = توقع اللي هيحصل في المستقبل من معلومات الماضي.",k:"المستقبل"},
 {q:"............ is dividing things into groups according to specific features",o:["Classification","Synthesis","Measuring","Experimenting"],a:0,w:"التصنيف = تقسيم الأشياء لمجموعات حسب صفات معينة.",k:"مجموعات"},
 {q:"A process in which we move from complex into simple",o:["Analysis","Synthesis","Measuring","Observation"],a:0,w:"التحليل = من المعقد للبسيط، ومن النتيجة للأسباب. والتركيب عكسه.",k:"معقد ← بسيط"},
-{q:"............ is a symbolic processing by getting sentences through evidence",o:["Mathematical translation","Formal Logic","Creative thinking","Critical thinking"],a:1,w:"المنطق الصوري = دراسة الجمل بشكلها باستخدام الرموز والعلاقات، واستخراج جمل من أدلة.",k:"رموز"},
 {q:"............ is a meeting of 12-15 persons to produce ideas",o:["Brain Storming","Algorithm","Induction","Analysis"],a:0,w:"العصف الذهني: مجموعة من ١٢–١٥ شخص لإنتاج أفكار، أسسه Osborn.",k:"١٢–١٥ شخص"},
 {q:"Polya's first step in problem solving is:",o:["Carrying out the plan","Understanding the problem","Looking back","Making conclusions"],a:1,w:"بوليا ٤ مراحل: فهم المسألة ← وضع خطة ← تنفيذ الخطة ← المراجعة. أول خطوة دايمًا الفهم.",k:"الفهم أولًا"},
 {q:"............ is the ability to ask questions to explain things",o:["Inquiry","Classification","Measuring","Prediction"],a:0,w:"الاستقصاء = سلوك لشرح الظواهر وحل المشاكل عن طريق طرح أسئلة وجمع بيانات.",k:"أسئلة"},
@@ -142,7 +140,6 @@ const Q=[
 {q:"Is your answer logic? is a question in which Lee model stage?",o:["Making plan","Looking back","Carrying out","Understanding"],a:1,w:"مراجعة الحل للتأكد إنه منطقي = المرحلة الأخيرة Looking back.",k:"مراجعة"},
 {q:"............ means the ability to express ideas clearly and accurately",o:["Sympathy","Communication","Teamwork","Originality"],a:1,w:"التواصل = التعبير عن الأفكار بوضوح ودقة (ووسيلة لإعلام وإقناع وشرح).",k:"تعبير واضح"},
 {q:"The stage of Aha! moment where the solution appears is:",o:["Incubation","Illumination","Preparation","Verification"],a:1,w:"ظهور الحل فجأة = الإشراق (Illumination).",k:"إشراق"},
-{q:"............ helps in diagnosing complex and cross-functional issues",o:["Traditional thinking","Systemic thinking","Random thinking","Creative thinking"],a:1,w:"التفكير المنظومي بيشخص المشاكل المعقدة اللي بتعدي أكتر من وظيفة أو جزء.",k:"منظومي"},
 {q:"In ............ model, the first stage is Developing the problem",o:["Polya","Lee","Carkuff","Lester"],a:2,w:"كاركوف أول مرحلة عنده «تطوير المشكلة»، وبعدها تحليلها، ودراسة أسباب الحل، واختيار الحل وتنفيذه.",k:"تطوير المشكلة"},
 {q:"Did you solve a similar problem before? is asked during:",o:["Understanding","Making plan","Looking back","Verification"],a:1,w:"وضع الخطة فيه بتدور على مسألة قديمة شبهها وتختار الاستراتيجية.",k:"وضع الخطة"},
 {q:"Which of the following is NOT a component of creative thinking?",o:["Fluency","Flexibility","Originality","Randomness"],a:3,w:"قدرات الإبداع الأربعة: طلاقة، مرونة، أصالة، تفصيل. مفيش عشوائية.",k:"٤ قدرات"},
@@ -153,7 +150,24 @@ const Q=[
 {q:"Testing a certain phenomena accurately is called:",o:["Observation","Experimenting","Classification","Prediction"],a:1,w:"التجريب = اختبار ظاهرة أو فرض بدقة؛ أما الملاحظة فهي استخدام الحواس وتسجيل دقيق.",k:"اختبار"},
 {q:"In problem solving, the information is usually:",o:["Complete","Missing / Incomplete","Perfect","Clear"],a:1,w:"المشكلة أصلًا فجوة بين الوضع المعروف والوضع المطلوب، فالمعلومات بتكون ناقصة.",k:"فجوة"},
 {q:"............ involves judging the value and importance of information",o:["Description","Evaluation","Prediction","Synthesis"],a:1,w:"التقييم = الحكم على قيمة المعلومة وأهميتها.",k:"قيمة المعلومة"},
-{q:"The Sixth stage in Frank Lester model is:",o:["Making plan","Understanding","Solution evaluation","Carrying out"],a:2,w:"آخر مرحلة عند ليستر (السادسة) = تقييم الإجراءات والحل.",k:"تقييم الحل"}
+{q:"The Sixth stage in Frank Lester model is:",o:["Making plan","Understanding","Solution evaluation","Carrying out"],a:2,w:"آخر مرحلة عند ليستر (السادسة) = تقييم الإجراءات والحل.",k:"تقييم الحل"},
+{q:"Technology means:",o:["Applying scientific knowledge practically","Exploring the natural world","Recording observations","Grouping things by features"],a:0,w:"التكنولوجيا = تطبيق المعرفة العلمية بشكل عملي في البيئة اللي من صنع الإنسان.",k:"تطبيق عملي"},
+{q:"............ is symbolic processing that proves statements logically using recognized evidence",o:["Mathematical translation","Mathematical proof","Induction","Generalization"],a:1,w:"البرهان الرياضي = معالجة رمزية بتثبت صحة الجمل منطقيًا بأدلة معترف بيها ونظريات.",k:"إثبات منطقي"},
+{q:"............ means analyzing the problem into its elements and making plans",o:["Reflection","Deduction","Mathematical translation","Synthesis"],a:0,w:"التأمل = تحليل المشكلة لعناصرها ووضع تعريفاتها وفرضياتها وخططها.",k:"تحليل + خطة"},
+{q:"............ means formulating a sentence that relates two concepts or results",o:["Generalization","Induction","Inference","Reflection"],a:0,w:"التعميم = صياغة جملة بتربط بين مفهومين أو بتصيغ النتائج (مش مجرد رقم زي الاستقراء).",k:"صياغة النتائج"},
+{q:"A mind map is:",o:["A table of numbers","A graphical layout of ideas around a core subject","A list of sequential steps","A type of mathematical proof"],a:1,w:"الخريطة الذهنية = تنظيم بصري للأفكار حوالين موضوع أساسي بفروع زي الشجرة.",k:"فروع حوالين موضوع"},
+{q:"Breaking a problem into independent dimensions or variables is called:",o:["Morphological analysis","Brainstorming","Mind mapping","Attribute listing"],a:0,w:"التحليل المورفولوجي = تقسيم المشكلة لأبعاد ومتغيرات مستقلة ودراسة علاقاتها.",k:"أبعاد ومتغيرات"},
+{q:"In Six Thinking Hats, the black hat represents:",o:["Feelings","Benefits","Drawbacks","Facts"],a:2,w:"الأسود = العيوب والمخاطر، الأحمر المشاعر، الأصفر الفوايد، الأبيض الحقائق، الأخضر الإبداع، الأزرق إدارة العملية.",k:"أسود = عيوب"},
+{q:"Creative problem solving consists of:",o:["Understand the problem, generate ideas, plan for action","Observe, measure, classify","Read, plan, check","Define, test, publish"],a:0,w:"حل المشكلات الإبداعي 3 عمليات: فهم المشكلة ← توليد أفكار ← خطة للتنفيذ.",k:"3 عمليات"},
+{q:"Using the similarity between two different situations to solve a problem is:",o:["Analogical thinking","Reverse thinking","Morphological analysis","Blue skies thinking"],a:0,w:"التفكير التناظري = الاستفادة من التشابه بين موقفين مختلفين.",k:"تشابه بين موقفين"},
+{q:"............ is an erroneous pattern of reasoning",o:["Assumption","Fallacy","Heuristics","Argument"],a:1,w:"المغالطة = نمط استدلال غلط، غير صحيح أو ناقص.",k:"استدلال غلط"},
+{q:"............ is how we receive and interpret our experiences",o:["Perception","Assumption","Emotion","Foresight"],a:0,w:"الإدراك = طريقة استقبالنا وتفسيرنا للخبرات، وبيشتغل زي فلتر.",k:"فلتر"},
+{q:"Mental shortcuts the brain uses are called:",o:["Fallacies","Heuristics","Assumptions","Metaphors"],a:1,w:"الاختصارات الذهنية = Heuristics، وبتسبب تحيزات معرفية.",k:"اختصارات"},
+{q:"............ means predicting the future impact of a decision",o:["Foresight","Perception","Heuristics","Dialectical thinking"],a:0,w:"البصيرة = توقع أثر القرار في المستقبل.",k:"أثر القرار"},
+{q:"Which of the following is NOT an element of systemic thinking?",o:["Interconnectedness","Emergence","Feedback loops","Randomness"],a:3,w:"عناصر التفكير المنظومي: الترابط، التركيب، الانبثاق، حلقات التغذية الراجعة، السببية، رسم الخرائط. مفيش عشوائية.",k:"6 عناصر"},
+{q:"The first step of scientific inquiry is:",o:["Collect data","Present the problem as a question or hypothesis","Test the data","Generalization"],a:1,w:"الاستقصاء العلمي: عرض المشكلة كسؤال أو فرض ← جمع البيانات ← اختبارها ← تنظيمها في جداول ← أدلة ونتائج ← تعميم.",k:"سؤال أو فرض"},
+{q:"The first step of the problem solving steps is:",o:["Defining the problem","Feeling the problem","Collecting information","Reaching the solution"],a:1,w:"خطوات حل المشكلة: الإحساس بالمشكلة ← تعريفها ← جمع المعلومات ← فرض الفروض واختبارها ← الحل ← التعميم ← استخدام النتائج.",k:"الإحساس بالمشكلة"},
+{q:"Polya's book on problem solving is titled:",o:["How to Solve It?","How to Think","The Art of Problems","Scientific Methods"],a:0,w:"بوليا صاحب كتاب How to Solve It? ومراحله الأربعة: فهم ← خطة ← تنفيذ ← مراجعة.",k:"How to Solve It?"}
 ];
 
 const ar=n=>String(n);
@@ -279,7 +293,7 @@ function end(){
 (function home(){
   hdr.hidden=true;
   app.innerHTML='<section class="hero"><h1>التفكير العلمي HU153</h1>'+
-    '<p>50 سؤال اختيار من متعدد<br>لو غلطت، تشوف الإجابة الصح وسببها وكلمة السر</p></section>'+
+    '<p>'+Q.length+' سؤال اختيار من متعدد<br>لو غلطت، تشوف الإجابة الصح وسببها وكلمة السر</p></section>'+
     '<button class="btn" id="go" type="button">ابدأ الأسئلة</button>';
   document.getElementById("go").addEventListener("click",()=>start(null));
 })();
